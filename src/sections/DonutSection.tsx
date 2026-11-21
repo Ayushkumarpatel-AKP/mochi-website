@@ -15,15 +15,8 @@ export function DonutSection() {
           <DonutLab
             intro={
               <>
-                <h2>Drop a file. The donut shows what it can become.</h2>
+                <h2>Drop a file. See what it can become.</h2>
                 <p className="lead">Every kind of file gets its own slices. Flip it over for the tools.</p>
-                <ul className="dz-keys" aria-label="Shortcuts">
-                  {KEYS.map(([keys, text]) => (
-                    <li key={text}>
-                      {keys.map((k) => <kbd key={k}>{k}</kbd>)} {text}
-                    </li>
-                  ))}
-                </ul>
               </>
             }
           />

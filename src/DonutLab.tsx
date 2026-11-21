@@ -86,78 +86,81 @@ export function DonutLab({ intro }: { intro?: ReactNode }) {
   }
 
   return (
-    <div className="dz">
-      <div className="dz-left">
-      {intro}
-      <div className="dz-files" role="group" aria-label="Files to try">
-        <p className="dz-hint">
-          <GripHorizontal size={18} aria-hidden /> {touched ? 'Pick another file' : 'Drag a file onto the donut, or click it'}
-        </p>
-        {FILES.map((f) => (
-          <motion.button
-            key={f.kind}
-            type="button"
-            className="dz-file"
-            data-on={f.kind === kind && !back}
-            drag={!reduce}
-            dragSnapToOrigin
-            dragElastic={0.5}
-            whileHover={reduce ? undefined : { y: -3 }}
-            whileDrag={{ scale: 1.08, rotate: 3, zIndex: 30, boxShadow: 'var(--shadow-card)' }}
-            onDrag={(_, i) => setOver(inRing(i.point.x - window.scrollX, i.point.y - window.scrollY))}
-            onDragEnd={(e, i) => {
-              setOver(false)
-              if (inRing(i.point.x - window.scrollX, i.point.y - window.scrollY)) takeFile(f.kind)
-            }}
-            onClick={() => takeFile(f.kind)}
-            aria-pressed={f.kind === kind && !back}
-          >
-            {f.thumb ? <img src={`${base}photos/${f.thumb}.jpg`} alt="" width={44} height={44} draggable={false} /> : <span className="dz-doc"><FileText size={22} /></span>}
-            <span className="dz-file-t"><b>{f.name}.{f.ext}</b></span>
-          </motion.button>
-        ))}
-        <button type="button" className="dz-flip" aria-pressed={back} onClick={flip}>
-          {back ? 'Back to the file' : 'Flip for the tools'}
-        </button>
-      </div>
-      </div>
+    <div className="dy">
+      <header className="dy-head">{intro}</header>
 
-      <div className="dz-panel">
-      <div className="dz-stage" data-over={over}>
-        <span className="dz-orbit dz-orbit--a" aria-hidden="true"><i /><i /></span>
-        <span className="dz-orbit dz-orbit--b" aria-hidden="true"><i /></span>
-        <div className="dz-ring" ref={ringRef}>
-          <div className="dz-turn" key={`${drop}-${back ? 'b' : kind}`} data-flip={back}>
-            <Donut
-              slices={slices}
-              hot={hot}
-              hole={back ? 'Tools' : kind}
-              holeSub={back ? 'click to flip' : `${file.name}.${file.ext}`}
-              label={back ? 'Mochi donut, back face' : `Mochi donut for ${file.name}.${file.ext}`}
-              onHot={setHot}
-              onPick={pick}
-              onHub={flip}
-            />
-          </div>
-        </div>
-        <img key={cheer ? 'm04' : 'm06'} className="dz-pet" src={stickerUrl(cheer ? 'm04' : 'm06')} alt="" width={150} decoding="async" draggable={false} />
-        <AnimatePresence>
-          {done && (
-            <motion.div
-              key={done.text}
-              className="dz-toast"
-              role="status"
-              initial={reduce ? false : { opacity: 0, y: 24, scale: 0.92 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.96 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+      <div className="dy-stage" data-over={over}>
+        <div className="dy-col dy-files" role="group" aria-label="Files to try">
+          <p className="dy-label"><GripHorizontal size={18} aria-hidden /> {touched ? 'Pick another file' : 'Drag a file onto the donut'}</p>
+          {FILES.map((f) => (
+            <motion.button
+              key={f.kind}
+              type="button"
+              className="dz-file dy-file"
+              data-on={f.kind === kind && !back}
+              drag={!reduce}
+              dragSnapToOrigin
+              dragElastic={0.5}
+              whileHover={reduce ? undefined : { x: 4 }}
+              whileDrag={{ scale: 1.08, rotate: 3, zIndex: 30, boxShadow: 'var(--shadow-card)' }}
+              onDrag={(_, i) => setOver(inRing(i.point.x - window.scrollX, i.point.y - window.scrollY))}
+              onDragEnd={(_, i) => {
+                setOver(false)
+                if (inRing(i.point.x - window.scrollX, i.point.y - window.scrollY)) takeFile(f.kind)
+              }}
+              onClick={() => takeFile(f.kind)}
+              aria-pressed={f.kind === kind && !back}
             >
-              <span className="dz-tick"><Check size={16} strokeWidth={3.5} /></span>
-              <span><b>{done.text}</b><i>{done.sub}</i></span>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+              {f.thumb ? <img src={`${base}photos/${f.thumb}.jpg`} alt="" width={44} height={44} draggable={false} /> : <span className="dz-doc"><FileText size={22} /></span>}
+              <span className="dz-file-t"><b>{f.name}.{f.ext}</b><i>{f.kind}</i></span>
+            </motion.button>
+          ))}
+        </div>
+
+        <div className="dy-center">
+          <span className="dz-orbit dz-orbit--a" aria-hidden="true"><i /><i /></span>
+          <div className="dz-ring" ref={ringRef}>
+            <div className="dz-turn" key={`${drop}-${back ? 'b' : kind}`} data-flip={back}>
+              <Donut
+                slices={slices}
+                hot={hot}
+                hole={back ? 'Tools' : kind}
+                holeSub={back ? 'click to flip' : `${file.name}.${file.ext}`}
+                label={back ? 'Mochi donut, back face' : `Mochi donut for ${file.name}.${file.ext}`}
+                onHot={setHot}
+                onPick={pick}
+                onHub={flip}
+              />
+            </div>
+          </div>
+          <AnimatePresence>
+            {done && (
+              <motion.div
+                key={done.text}
+                className="dz-toast"
+                role="status"
+                initial={reduce ? false : { opacity: 0, y: 24, scale: 0.92 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 12, scale: 0.96 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+              >
+                <span className="dz-tick"><Check size={16} strokeWidth={3.5} /></span>
+                <span><b>{done.text}</b><i>{done.sub}</i></span>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        <div className="dy-col dy-tips">
+          <ul aria-label="Shortcuts">
+            <li><span><kbd>Alt</kbd><kbd>D</kbd></span> opens it anywhere</li>
+            <li><span><kbd>Shift</kbd></span> and drag in Explorer</li>
+            <li><span><kbd>Tab</kbd></span> flips it</li>
+          </ul>
+          <button type="button" className="dz-flip" aria-pressed={back} onClick={flip}>{back ? 'Back to the file' : 'Flip for the tools'}</button>
+        </div>
+
+        <img key={cheer ? 'm04' : 'm06'} className="dy-pet" src={stickerUrl(cheer ? 'm04' : 'm06')} alt="" width={150} decoding="async" draggable={false} />
       </div>
     </div>
   )
