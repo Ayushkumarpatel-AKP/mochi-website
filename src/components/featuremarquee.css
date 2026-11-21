@@ -27,3 +27,7 @@
 .fm-card img { width: 52px; height: 46px; }
 .fm-card b { font-size: var(--text-md); white-space: nowrap; }
 .fm-pause { right: var(--gutter); bottom: var(--space-3xs); width: 32px; height: 32px; border-color: var(--color-rule); }
+
+/* the next band overlaps its top edge by 64px; keep the pills and the pause button clear of it */
+.fm { padding-block-end: calc(var(--space-xl) + 64px); }
+.fm-pause { bottom: calc(64px + var(--space-3xs)); }
