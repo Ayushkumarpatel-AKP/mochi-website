@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Check, FileText, GripHorizontal } from 'lucide-react'
 import { Donut, type Slice } from './Donut'
@@ -34,7 +34,7 @@ const FILES = [
 const base = import.meta.env.BASE_URL
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-export function DonutLab() {
+export function DonutLab({ intro }: { intro?: ReactNode }) {
   const reduce = useReducedMotion()
   const [kind, setKind] = useState('Video')
   const [back, setBack] = useState(false)
@@ -87,6 +87,8 @@ export function DonutLab() {
 
   return (
     <div className="dz">
+      <div className="dz-left">
+      {intro}
       <div className="dz-files" role="group" aria-label="Files to try">
         <p className="dz-hint">
           <GripHorizontal size={18} aria-hidden /> {touched ? 'Pick another file' : 'Drag a file onto the donut, or click it'}
@@ -111,14 +113,16 @@ export function DonutLab() {
             aria-pressed={f.kind === kind && !back}
           >
             {f.thumb ? <img src={`${base}photos/${f.thumb}.jpg`} alt="" width={44} height={44} draggable={false} /> : <span className="dz-doc"><FileText size={22} /></span>}
-            <span className="dz-file-t"><b>{f.name}.{f.ext}</b><i>{f.kind}</i></span>
+            <span className="dz-file-t"><b>{f.name}.{f.ext}</b></span>
           </motion.button>
         ))}
         <button type="button" className="dz-flip" aria-pressed={back} onClick={flip}>
           {back ? 'Back to the file' : 'Flip for the tools'}
         </button>
       </div>
+      </div>
 
+      <div className="dz-panel">
       <div className="dz-stage" data-over={over}>
         <span className="dz-orbit dz-orbit--a" aria-hidden="true"><i /><i /></span>
         <span className="dz-orbit dz-orbit--b" aria-hidden="true"><i /></span>
@@ -153,6 +157,7 @@ export function DonutLab() {
             </motion.div>
           )}
         </AnimatePresence>
+      </div>
       </div>
     </div>
   )
