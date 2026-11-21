@@ -31,3 +31,4 @@
 /* the next band overlaps its top edge by 64px; keep the pills and the pause button clear of it */
 .fm { padding-block-end: calc(var(--space-xl) + 64px); }
 .fm-pause { bottom: calc(64px + var(--space-3xs)); }
+.fm { padding-block-end: calc(var(--space-md) + 64px); }

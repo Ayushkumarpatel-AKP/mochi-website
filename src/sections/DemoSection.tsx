@@ -14,7 +14,7 @@ export function DemoSection() {
         <Reveal>
           <div className="demo-head">
             <h2>See Mochi at work.</h2>
-            <p className="lead">A friendly tour, under two minutes: drag a file, pick a slice, and it is done.</p>
+            <p className="lead">A friendly tour: drag a file, pick a slice, done.</p>
           </div>
           <div className="demo-frame">
             {playing ? (
