@@ -4,6 +4,7 @@ import { Nav } from './components/Nav'
 import { ScrollProgress } from './components/ScrollProgress'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 import { AiSection } from './sections/AiSection'
+import { DemoSection } from './sections/DemoSection'
 import { DonutSection } from './sections/DonutSection'
 import { DownloadSection } from './sections/DownloadSection'
 import { FactsSection } from './sections/FactsSection'
@@ -24,6 +25,7 @@ export function App() {
       <main id="main">
         <Hero />
         <FeatureMarquee />
+        <DemoSection />
         <DonutSection />
         <AiSection />
         <RenameSection />

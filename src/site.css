@@ -300,3 +300,20 @@ h1 { font-size: clamp(2.5rem, 2.6vw + 1rem, 4.1rem); }
 .hero-stage .hero-ring-wrap { z-index: 0; }
 .kind { background: transparent; border: 0; border-bottom: 4px solid var(--color-accent); border-radius: 0; padding-inline: 0; margin-inline: var(--space-2xs); }
 .hero-ring { width: 58%; right: 4%; top: 12%; }
+
+/* demo video: a poster with a play button; the video loads only when it is pressed */
+.demo-head { text-align: center; margin-bottom: var(--space-l, 2rem); }
+.demo-frame { position: relative; max-width: 1040px; margin-inline: auto; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; border: 4px solid var(--color-ink); box-shadow: 0 10px 0 var(--color-ink); background: var(--flavor-bean); }
+.demo-play, .demo-video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.demo-play { padding: 0; border: 0; background: transparent; cursor: pointer; display: block; }
+.demo-play img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s var(--ease, ease); }
+.demo-play:hover img { transform: scale(1.03); }
+.demo-btn { position: absolute; left: 50%; top: 50%; width: clamp(76px, 12vw, 112px); aspect-ratio: 1; margin: calc(clamp(76px, 12vw, 112px) / -2) 0 0 calc(clamp(76px, 12vw, 112px) / -2); display: grid; place-items: center; border-radius: 50%; background: var(--flavor-berry); color: var(--flavor-bean); border: 4px solid var(--flavor-snow); box-shadow: 0 6px 0 var(--flavor-snow); transition: transform 0.2s ease; }
+.demo-play:hover .demo-btn { transform: translateY(-3px) scale(1.05); }
+.demo-play:active .demo-btn { transform: translateY(3px); box-shadow: 0 1px 0 var(--flavor-snow); }
+.demo-play:focus-visible { outline: 4px solid var(--flavor-yolk); outline-offset: -8px; }
+.demo-btn svg { margin-left: 4px; }
+.demo-cap { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); background: var(--flavor-snow); color: var(--flavor-bean); font-family: var(--font-head, inherit); font-weight: 700; padding: 0.35em 1.1em; border-radius: 999px; border: 2px solid var(--flavor-bean); font-size: clamp(0.95rem, 2vw, 1.3rem); white-space: nowrap; }
+.demo-video { background: #000; }
+@media (max-width: 640px) { .demo-frame { border-radius: 18px; border-width: 3px; box-shadow: 0 6px 0 var(--color-ink); } }
+.demo-head .lead { margin-inline: auto; text-align: center; max-width: 38rem; }
