@@ -109,3 +109,4 @@
   .dy-pet { display: none; }
 }
 .band--tight { padding-bottom: calc(var(--space-2xl) + var(--space-lg)); }
+.band--tight { padding-bottom: calc(var(--space-2xl) + var(--space-lg)); }
