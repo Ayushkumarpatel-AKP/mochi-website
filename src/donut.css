@@ -1,0 +1,20 @@
+.dn { width: 100%; height: 100%; overflow: visible; user-select: none; }
+.dn-slice path { fill: var(--dn-fill, var(--flavor-snow)); stroke: var(--dn-edge, var(--color-ink)); stroke-width: 2; transition: fill var(--dur-micro) var(--ease-out); }
+.dn-slice text { fill: var(--dn-ink, var(--color-ink)); font: 600 13px/1 var(--font-body); pointer-events: none; }
+.dn-slice { cursor: pointer; transform-origin: 150px 150px; transform: scale(0.4) rotate(-14deg); opacity: 0; transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-short) var(--ease-out); transition-delay: calc(var(--i) * 40ms); pointer-events: auto; }
+.dn[data-open="true"] .dn-slice { transform: none; opacity: 1; }
+.dn-slice[data-hot] path, .dn-slice[data-hover] path, .dn-slice:hover path { fill: var(--dn-hot, var(--flavor-berry-deep)); }
+.dn-slice[data-hot] text, .dn-slice[data-hover] text, .dn-slice:hover text { fill: var(--dn-hot-ink, var(--flavor-snow)); }
+.dn-slice:focus-visible { outline: none; }
+.dn-slice:focus-visible path { stroke: var(--color-focus); stroke-width: 4; }
+.dn-hub circle { fill: var(--dn-hub, var(--flavor-bean)); }
+.dn-hub { cursor: default; }
+.dn-hub[role="button"] { cursor: pointer; }
+.dn-hub:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.dn-hole { fill: var(--dn-hub-ink, var(--flavor-snow)); font: 700 16px/1 var(--font-display); }
+.dn-hole-sub { fill: var(--dn-hub-ink, var(--flavor-snow)); opacity: 0.7; font: 500 11px/1 var(--font-body); }
+@media (prefers-reduced-motion: reduce) { .dn-slice { transition: none; } }
+
+/* a lit slice pops outward along its own direction */
+.dn[data-open="true"] .dn-slice[data-hot], .dn[data-open="true"] .dn-slice[data-hover], .dn[data-open="true"] .dn-slice:hover { transform: translate(var(--tx, 0px), var(--ty, 0px)); transition-delay: 0ms; }
+.dn-slice:focus, .dn-hub:focus:not(:focus-visible) { outline: none; }

@@ -1,0 +1,20 @@
+.hd .ss-stage { --ss-accent: var(--flavor-berry-deep); }
+.hd-win { position: absolute; inset: 0; }
+.hd-list { padding: 8px 8px 0; display: grid; gap: 2px; }
+.hd-ico { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--flavor-berry); color: var(--color-ink); }
+.hd-ico--dim { background: var(--ss-well, var(--color-paper-3)); }
+.hd-kind { color: var(--color-muted); }
+.hd-drop { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; transform: translate(-50%, -50%); pointer-events: none; }
+.hd-ghost { position: absolute; z-index: 5; transform: translate(-30%, -50%); display: inline-flex; gap: 8px; align-items: center; padding: 8px 12px; border-radius: 12px; background: var(--flavor-snow); color: var(--color-ink); box-shadow: var(--shadow-card); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.hd-donut { position: absolute; left: 50%; top: 46%; width: 310px; height: 310px; margin: -155px 0 0 -155px; z-index: 4; pointer-events: none; }
+.hd-state { position: absolute; left: 50%; top: 50%; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; display: grid; place-items: center; background: var(--flavor-berry-deep); color: var(--color-accent-ink); font: 700 22px/1 var(--font-display); opacity: 0; transform: scale(0.8); transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
+.hd-state[data-show="true"] { opacity: 1; transform: none; }
+.hd-toast { position: absolute; left: 50%; bottom: 10px; z-index: 6; transform: translate(-50%, 16px); opacity: 0; display: flex; gap: 12px; align-items: center; padding: 12px 18px 12px 12px; border-radius: 18px; background: var(--flavor-bean); color: var(--flavor-snow); box-shadow: var(--shadow-card); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); white-space: nowrap; }
+.hd-toast[data-show="true"] { opacity: 1; transform: translate(-50%, 0); }
+.hd-toast b { display: block; font-size: 14px; font-weight: 600; }
+.hd-toast i { display: block; font-style: normal; font-size: 12px; opacity: 0.7; }
+.hd-toast-tick { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--flavor-matcha); color: var(--flavor-bean); }
+.hd-rest { position: absolute; width: 1px; height: 1px; }
+.hd-rest--wide { left: 560px; top: 360px; }
+.hd-rest--compact { left: 290px; top: 420px; }
+.hd .ss-stage[data-layout="compact"] .hd-donut { width: 300px; height: 300px; margin: -150px 0 0 -150px; }

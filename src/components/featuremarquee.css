@@ -1,0 +1,29 @@
+.fm { position: relative; padding-block: var(--space-md) var(--space-xl); background: var(--color-paper); }
+.fm-view { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.fm-track { list-style: none; margin: 0; padding: var(--space-sm) 0; display: flex; gap: var(--space-md); width: max-content; animation: fm-slide 70s linear infinite; }
+.fm-view:hover .fm-track, .fm-view:focus-within .fm-track, .fm-view[data-paused="true"] .fm-track { animation-play-state: paused; }
+@keyframes fm-slide { to { transform: translateX(calc(-50% - var(--space-md) / 2)); } }
+.fm-card { display: flex; align-items: center; gap: var(--space-sm); width: 330px; padding: var(--space-sm) var(--space-md) var(--space-sm) var(--space-sm); border-radius: 26px; border: 2px solid var(--color-ink); background: var(--flavor-snow); color: var(--color-ink); text-decoration: none; box-shadow: 0 4px 0 var(--color-ink); transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+.fm-card:hover { transform: translateY(-5px) rotate(-1deg); background: var(--flavor-yolk); box-shadow: 0 8px 0 var(--color-ink); }
+.fm-card:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--color-ink); }
+.fm-card:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.fm-card img { width: 72px; height: 64px; object-fit: contain; flex: none; transition: transform var(--dur-short) var(--ease-out); }
+.fm-card:hover img { transform: scale(1.12) rotate(4deg); }
+.fm-card span { display: grid; gap: 2px; min-width: 0; }
+.fm-card b { font: 700 var(--text-lg)/1.15 var(--font-display); }
+.fm-card i { font-style: normal; font-size: var(--text-sm); color: var(--color-muted); }
+.fm-pause { position: absolute; right: var(--gutter); bottom: 0; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--color-ink); background: var(--flavor-snow); color: var(--color-ink); cursor: pointer; }
+.fm-pause:hover { background: var(--flavor-yolk); }
+.fm-pause:active { transform: translateY(2px); }
+.fm-pause:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .fm-track { animation: none; } .fm-view { overflow-x: auto; } }
+
+/* calmer v2: small flat pills, no shadows */
+.fm { padding-block: var(--space-lg) var(--space-xl); }
+.fm-track { gap: var(--space-sm); animation-duration: 90s; }
+.fm-card { width: auto; gap: var(--space-xs); padding: var(--space-3xs) var(--space-lg) var(--space-3xs) var(--space-xs); border-radius: var(--radius-pill); border: 2px solid var(--color-rule); background: transparent; box-shadow: none; }
+.fm-card:hover { transform: translateY(-2px); background: var(--flavor-snow); border-color: var(--color-ink); box-shadow: none; }
+.fm-card:active { transform: none; box-shadow: none; }
+.fm-card img { width: 52px; height: 46px; }
+.fm-card b { font-size: var(--text-md); white-space: nowrap; }
+.fm-pause { right: var(--gutter); bottom: var(--space-3xs); width: 32px; height: 32px; border-color: var(--color-rule); }

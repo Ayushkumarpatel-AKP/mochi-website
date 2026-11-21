@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+/* Mochi's design tokens (tokens.css) exposed as Tailwind utilities: bg-mochi-berry, text-mochi-ink, font-head ... */
+@theme inline {
+  --color-mochi-paper: var(--color-paper);
+  --color-mochi-paper-2: var(--color-paper-2);
+  --color-mochi-ink: var(--color-ink);
+  --color-mochi-muted: var(--color-muted);
+  --color-mochi-accent: var(--color-accent);
+  --color-mochi-accent-ink: var(--color-accent-ink);
+  --color-mochi-rule: var(--color-rule);
+  --color-mochi-berry: var(--flavor-berry);
+  --color-mochi-berry-deep: var(--flavor-berry-deep);
+  --color-mochi-matcha: var(--flavor-matcha);
+  --color-mochi-yolk: var(--flavor-yolk);
+  --color-mochi-ramune: var(--flavor-ramune);
+  --color-mochi-bean: var(--flavor-bean);
+  --color-mochi-bean-2: var(--flavor-bean-2);
+  --color-mochi-snow: var(--flavor-snow);
+  --font-head: var(--font-display);
+  --font-text: var(--font-body);
+  --shadow-mochi: var(--shadow-card);
+}
