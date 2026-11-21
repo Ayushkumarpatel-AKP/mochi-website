@@ -1,4 +1,4 @@
-export const VERSION = '1.1.3'
+export const VERSION = '1.1.4'
 export const INSTALLER = `Mochi-Setup-${VERSION}.exe`
 export const REPO_URL = 'https://github.com/Ayushkumarpatel-AKP/mochi'
 // Each release uploads the installer twice: with its version in the name, and as Mochi-Setup.exe,
