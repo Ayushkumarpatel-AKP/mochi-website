@@ -71,7 +71,7 @@ export function Hero() {
             <Magnetic><Button size="lg" href={DOWNLOAD_URL}><Download size={20} /> Download for Windows</Button></Magnetic>
             <Button variant="line" size="lg" href="#donut"><Play size={18} /> Try the donut</Button>
           </motion.div>
-          <motion.p variants={rise} className="fine">Version {VERSION}, 79 MB, Windows 10 and 11. Free and open source.</motion.p>
+          <motion.p variants={rise} className="fine">Version {VERSION}, 79 MB, Windows 10 and 11. Free, and your files stay on your PC.</motion.p>
         </motion.div>
         <div
           className="hero-stage"

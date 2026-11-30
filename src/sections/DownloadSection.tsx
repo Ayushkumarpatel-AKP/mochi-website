@@ -18,7 +18,7 @@ export function DownloadSection() {
           <div className="grid justify-items-start gap-4">
             <Magnetic><Button variant="berry" size="xl" href={DOWNLOAD_URL}><Download size={24} /> {INSTALLER}</Button></Magnetic>
             <p className="text-sm opacity-75">79 MB. Windows 10 and 11, 64-bit.</p>
-            <a className="inline-flex items-center gap-2 font-semibold underline underline-offset-4 hover:text-mochi-yolk" href={REPO_URL}><Github size={18} /> Source on GitHub</a>
+            <a className="inline-flex items-center gap-2 font-semibold underline underline-offset-4 hover:text-mochi-yolk" href={REPO_URL}><Github size={18} /> Releases and help on GitHub</a>
           </div>
         </Reveal>
         <Reveal delay={0.1} className="relative mx-auto aspect-square w-full max-w-[460px] cursor-grab active:cursor-grabbing">
